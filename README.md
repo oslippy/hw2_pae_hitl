@@ -216,7 +216,7 @@ sequenceDiagram
     E->>H: перехід (route_after_executor)
     H->>S: interrupt(картка) — граф зупинено, стан збережено
     U-->>H: Command(resume={"decision": "approve" | "reject" | "edit", ...})
-    H->>H: approve → виконати; edit → перевірити нові параметри й виконати; reject → не виконувати
+    H->>H: approve → виконати, edit → перевірити нові параметри й виконати, reject → не виконувати
     H->>S: результат кроку, current_step + 1, pending_action = None
     H->>R: результат дії (виконано / відхилено)
     R->>R: continue або finish з поясненням для користувача
