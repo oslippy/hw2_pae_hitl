@@ -1,13 +1,4 @@
-"""База знань NetCorp у ChromaDB та RAG-інструмент search_knowledge.
-
-Документи (внутрішні регламенти мережевого відділу) лежать у data/knowledge_base.json.
-Embeddings рахує NVIDIAEmbeddings (langchain_nvidia_ai_endpoints), а ChromaDB
-зберігає їх на диску (chromadb.PersistentClient), тож документи індексуються один раз.
-Якщо файл бази знань або embedding-модель змінились — колекцію буде перебудовано.
-
-    python knowledge.py                     # проіндексувати й показати кілька пошуків
-    python knowledge.py "мораторій на зміни" # довільний запит
-"""
+"""База знань NetCorp у ChromaDB та RAG-інструмент search_knowledge."""
 
 import hashlib
 import json
@@ -35,7 +26,6 @@ def load_documents() -> list[dict]:
 
 
 def _document_text(doc: dict) -> str:
-    # назва документа теж несе зміст, тому індексуємо її разом з текстом
     return f"{doc['title']}\n{doc['text']}"
 
 
@@ -47,8 +37,7 @@ def _knowledge_hash(docs: list[dict]) -> str:
 
 @lru_cache(maxsize=1)
 def get_embeddings() -> NVIDIAEmbeddings:
-    # embed_documents і embed_query передають моделі різний input_type (passage / query),
-    # тож запит і документ кодуються кожен у своєму режимі
+    # embed_documents і embed_query кодують документ і запит у різних режимах (passage / query)
     return NVIDIAEmbeddings(model=config.EMBEDDING_MODEL, truncate="END")
 
 
@@ -60,7 +49,6 @@ def get_collection() -> chromadb.Collection:
     kb_hash = _knowledge_hash(docs)
 
     try:
-        # embedding_function=None: вектори рахуємо самі через NVIDIAEmbeddings
         collection = client.get_collection(config.CHROMA_COLLECTION, embedding_function=None)
         if (collection.metadata or {}).get("kb_hash") == kb_hash and collection.count() == len(docs):
             return collection
@@ -101,14 +89,12 @@ def search(query: str, top_k: int = config.RAG_TOP_K) -> list[dict]:
             "title": meta["title"],
             "category": meta["category"],
             "relevance": round(1 - distance, 3),
-            # назва вже є окремим полем, у тексті лишаємо лише зміст
             "text": text.split("\n", 1)[1] if "\n" in text else text,
         })
     return results
 
 
 class SearchKnowledgeInput(ToolInput):
-    """Параметри пошуку в базі знань."""
 
     query: str = Field(
         description="Пошуковий запит природною мовою про правила компанії, напр. 'вікно обслуговування офіс Одеса'",

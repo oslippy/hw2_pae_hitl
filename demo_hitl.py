@@ -1,16 +1,4 @@
-"""Завдання 4. Human-in-the-Loop: approve / reject / edit для ризикового tool.
-
-    python demo_hitl.py                     # усі три сценарії з автоматичними рішеннями «людини»
-    python demo_hitl.py approve             # один сценарій: approve | reject | edit
-    python demo_hitl.py approve --interactive   # рішення вводите ви в консолі
-
-Зупинка й відновлення в різних процесах (interrupt переживає перезапуск):
-
-    python demo_hitl.py start  --thread hitl-manual "Заплануй оновлення прошивки odesa-core-sw01"
-    python demo_hitl.py resume --thread hitl-manual --decision approve
-    python demo_hitl.py resume --thread hitl-manual --decision reject --reason "Не зараз"
-    python demo_hitl.py resume --thread hitl-manual --decision edit --set "window_start=2026-12-12 22:00"
-"""
+"""Завдання 4. Сценарії approve / reject / edit для ризикового tool. Результат пишеться в results/hitl_*.json."""
 
 import argparse
 import json
@@ -57,7 +45,6 @@ def scripted_decision(scenario: str):
 def run_scenario(app, scenario: str, interactive: bool = False) -> dict:
     spec = SCENARIOS[scenario]
     thread_id = spec["thread_id"]
-    # чистий thread для відтворюваного демо
     app.checkpointer.delete_thread(thread_id)
     before = {r["id"] for r in inv.load_change_requests()}
 

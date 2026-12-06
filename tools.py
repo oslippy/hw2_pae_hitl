@@ -1,13 +1,4 @@
-"""Інструменти агента з Pydantic-схемами параметрів.
-
-Чотири інструменти для роботи з інвентаризацією перенесено з ДЗ1 (ReAct-агент):
-search_devices, get_device_details, get_subnet_usage, check_lifecycle.
-Новий інструмент schedule_firmware_upgrade — ризикова дія: він ставить
-оновлення прошивки в розклад, і в зазначене вікно пристрій перезавантажиться.
-Агент викликає його лише після підтвердження людини (див. hitl.py).
-
-    python tools.py   # приклади успішних і відхилених викликів
-"""
+"""Pydantic-схеми параметрів і функції @tool для агента."""
 
 import ipaddress
 import json
@@ -119,8 +110,7 @@ class ToolInput(BaseModel):
         unknown = sorted(set(data) - set(cls.model_fields))
         if unknown:
             raise ValueError(f"Невідомі параметри: {', '.join(unknown)}. Допустимі: {', '.join(cls.model_fields)}")
-        # gpt-oss часто передає "" або "null" у необов'язкові параметри замість того,
-        # щоб їх пропустити. Для таких полів це означає значення за замовчуванням.
+        # LLM часто передає "" або "null" замість того, щоб пропустити необов'язковий параметр
         return {
             name: value
             for name, value in data.items()
@@ -473,15 +463,12 @@ def check_lifecycle(hostnames: list[str], as_of: date | None = None) -> str:
     return _dump(result)
 
 
-# ── Ризиковий інструмент: оновлення прошивки ─────────────────────
 
 WINDOW_FORMAT = "%Y-%m-%d %H:%M"
-# наскільки далеко наперед можна планувати роботи
 MAX_SCHEDULE_DAYS = 90
 VERSION_RE = re.compile(r"^[\w.()+-]{1,40}$")
 WEEKDAYS_UK = ("понеділок", "вівторок", "середа", "четвер", "пʼятниця", "субота", "неділя")
 
-# оцінка ризику й простою для картки підтвердження (HITL)
 RISK_BY_ROLE = {"core": "високий", "edge": "високий", "perimeter": "високий", "access": "середній", "wireless": "низький"}
 DOWNTIME_BY_TYPE = {"router": "15–20 хв", "firewall": "10–15 хв", "switch": "10–15 хв", "ap": "3–5 хв"}
 UPGRADABLE_STATUSES = ("active", "maintenance")
@@ -518,11 +505,7 @@ def window_text(window: dict) -> str:
 
 
 def check_change_window(site_code: str, start: datetime) -> str | None:
-    """Перевірити час робіт за розкладом системи автоматизації (машиночитана копія kb-01 і kb-02).
-
-    Повертає текст помилки або None, якщо час дозволений. Саме правило в помилці
-    не розкриваємо: агент має знайти його в базі знань, як це зробив би інженер.
-    """
+    """Повертає текст помилки, якщо час поза вікном обслуговування майданчика або в мораторій."""
     freeze = inv.get_change_freeze()
     month_day = start.strftime("%m-%d")
     in_freeze = (
@@ -598,12 +581,7 @@ class ScheduleUpgradeInput(ToolInput):
 
 
 def preview_firmware_upgrade(args: dict) -> dict:
-    """Перевірити параметри оновлення і зібрати деталі для картки підтвердження.
-
-    Нічого не змінює. Повертає {"ok": True, "args": ..., "details": ...}
-    або {"ok": False, "error": ...}. Викликається до interrupt(), щоб людина
-    не отримувала на підтвердження завідомо некоректну дію.
-    """
+    """Перевірити параметри оновлення без виконання і зібрати деталі для картки підтвердження."""
     try:
         params = ScheduleUpgradeInput.model_validate(args)
     except ValidationError as e:
@@ -713,7 +691,6 @@ def schedule_firmware_upgrade(hostname: str, target_version: str, window_start: 
     })
 
 
-# інструменти для читання даних (безпечні)
 DATA_TOOLS = [search_devices, get_device_details, get_subnet_usage, check_lifecycle]
 
 

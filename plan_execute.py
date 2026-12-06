@@ -1,18 +1,7 @@
-"""Plan-and-Execute агент на LangGraph: planner → executor → replanner.
-
-    START → planner → executor ─┬─────────────────→ replanner ─┬→ executor (continue / replan)
-                                └→ human_approval ─┘            └→ END (finish)
-
-- planner складає план (Plan) через with_structured_output;
-- executor виконує ОДИН крок плану за ітерацію, сам обираючи tools;
-- replanner після кожного кроку повертає ReplanDecision: continue / replan / finish;
-- human_approval (hitl.py) зупиняє граф через interrupt() перед ризиковою дією.
-
-Стан зберігається в SqliteSaver (agent_state.db) після кожного вузла.
+"""Plan-and-Execute агент на LangGraph (planner -> executor -> [human_approval] -> replanner -> ... -> END).
 
     python plan_execute.py "Які комутатори у Львові мають застарілу прошивку?"
-    python plan_execute.py --thread my-session "Заплануй оновлення odesa-core-sw01"
-    python plan_execute.py --thread my-session --resume     # продовжити перерваний запуск
+    python plan_execute.py --thread my-session --resume
 """
 
 import argparse
@@ -55,7 +44,6 @@ ToolName = Literal[
 ]
 
 
-# ── Structured outputs ───────────────────────────────────────────
 
 class PlanStep(BaseModel):
     """Один крок плану."""
@@ -88,28 +76,25 @@ class ReplanDecision(BaseModel):
     )
 
 
-# ── State ────────────────────────────────────────────────────────
 
 class PlanExecuteState(TypedDict, total=False):
-    messages: Annotated[list[AnyMessage], add_messages]  # діалог: запит, план, підсумки кроків, відповідь
+    messages: Annotated[list[AnyMessage], add_messages]
     goal: str
     plan: list[str]  # кроки плану; виконані лишаються на початку списку
     current_step: int  # індекс наступного кроку (0-indexed) = скільки кроків виконано
-    results: list[str]  # підсумки виконаних кроків
+    results: list[str]
     completed: bool
     final_answer: str | None
     pending_action: dict | None  # ризиковий виклик, що чекає рішення людини
-    replans: int  # скільки разів план змінювали
+    replans: int
     events: Annotated[list[dict], operator.add]  # журнал вузлів для аналізу (план, tools, рішення)
 
 
-# ── LLM ──────────────────────────────────────────────────────────
 
 _llm: BaseChatModel | None = None
 
 
 def create_llm() -> ChatNVIDIA:
-    # ключ ChatNVIDIA бере зі змінної оточення NVIDIA_API_KEY (config.py завантажує .env)
     return ChatNVIDIA(
         model=config.LLM_MODEL,
         temperature=config.LLM_TEMPERATURE,
@@ -126,7 +111,6 @@ def get_llm() -> BaseChatModel:
 
 
 def set_llm(llm: BaseChatModel | None) -> None:
-    """Підмінити модель (тести використовують скриптовану фейкову LLM)."""
     global _llm
     _llm = llm
 
@@ -143,11 +127,7 @@ def invoke_llm(runnable, messages: list[AnyMessage]):
 
 
 def invoke_structured(schema: type[BaseModel], messages: list[AnyMessage]) -> BaseModel | None:
-    """Structured output через with_structured_output.
-
-    ChatNVIDIA повертає None, якщо відповідь моделі не вдалося розібрати за схемою,
-    тож пробуємо кілька разів; None означає, що вузол має використати запасний варіант.
-    """
+    """ChatNVIDIA повертає None, якщо відповідь не розібралась за схемою, тож пробуємо кілька разів."""
     runnable = get_llm().with_structured_output(schema)
     for _ in range(config.LLM_ATTEMPTS):
         result = invoke_llm(runnable, messages)
@@ -156,7 +136,6 @@ def invoke_structured(schema: type[BaseModel], messages: list[AnyMessage]) -> Ba
     return None
 
 
-# ── Промпти ──────────────────────────────────────────────────────
 
 def _sites_text() -> str:
     return "\n".join(f"  - {code} — {site['name']}" for code, site in inv.get_sites().items())
@@ -258,7 +237,6 @@ def _last_user_request(state: PlanExecuteState) -> str:
     return ""
 
 
-# ── Вузли ────────────────────────────────────────────────────────
 
 def planner_node(state: PlanExecuteState) -> dict:
     """Скласти план для останнього запиту користувача."""
@@ -320,7 +298,6 @@ def _step_allows(step: str, tool_name: str) -> bool:
 def _tool_record(tool_call: dict, output: str, status: str) -> dict:
     record = {"tool": tool_call["name"], "args": tool_call["args"], "status": status, "output": output[:400]}
     if tool_call["name"] == "search_knowledge" and status == "ok":
-        # для аналізу RAG зберігаємо, які документи знайшлися
         found = json.loads(output)
         record["found"] = [f"{doc['id']} ({doc['relevance']})" for doc in found["results"]]
     return record
@@ -453,7 +430,7 @@ def replanner_node(state: PlanExecuteState) -> dict:
         decision = ReplanDecision(reasoning="модель не повернула рішення у форматі схеми", action=action)
     raw_action = decision.action
 
-    # ── Захисні правила поверх рішення LLM ──
+    # захисні правила поверх рішення LLM
     note = None
     if limit and decision.action != "finish":
         note = f"ліміт кроків ({config.MAX_EXECUTED_STEPS})"
@@ -465,7 +442,6 @@ def replanner_node(state: PlanExecuteState) -> dict:
         note = (note + "; " if note else "") + "кроків не залишилось"
         decision.action = "finish"
     if decision.action == "finish" and not (decision.final_answer or "").strip():
-        # модель обрала finish без відповіді — просимо ще раз з явною вимогою
         decision = _decide(state, force_finish="потрібна фінальна відповідь (final_answer).") or decision
         decision.action = "finish"
         if not (decision.final_answer or "").strip():
@@ -503,7 +479,6 @@ def replanner_node(state: PlanExecuteState) -> dict:
     return {"events": [event]}
 
 
-# ── Маршрутизація ────────────────────────────────────────────────
 
 def route_after_executor(state: PlanExecuteState) -> Literal["human_approval", "replanner"]:
     return "human_approval" if state.get("pending_action") else "replanner"
@@ -513,7 +488,6 @@ def route_after_replanner(state: PlanExecuteState) -> Literal["executor", "__end
     return END if state.get("completed") else "executor"
 
 
-# ── Граф ─────────────────────────────────────────────────────────
 
 def build_graph() -> StateGraph:
     graph = StateGraph(PlanExecuteState)
@@ -545,7 +519,6 @@ def make_config(thread_id: str) -> dict:
     return {"configurable": {"thread_id": thread_id}, "recursion_limit": config.GRAPH_RECURSION_LIMIT}
 
 
-# ── Запуск і вивід прогресу ──────────────────────────────────────
 
 def _short(value: Any, limit: int = 220) -> str:
     text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)

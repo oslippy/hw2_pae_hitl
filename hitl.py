@@ -1,22 +1,4 @@
-"""Human-in-the-Loop: підтвердження ризикових дій через interrupt().
-
-Executor не виконує ризиковий tool сам. Він перевіряє параметри (preview) і кладе
-виклик у state["pending_action"], після чого граф переходить у вузол human_approval.
-Цей вузол одразу викликає interrupt(): граф зупиняється, стан зберігається
-в checkpointer (SqliteSaver), а людина бачить картку з деталями дії.
-Після Command(resume=рішення) вузол виконується знову, і interrupt() повертає рішення:
-
-    {"decision": "approve"}                               — виконати як є
-    {"decision": "reject", "reason": "..."}               — не виконувати
-    {"decision": "edit", "args": {"window_start": "..."}} — змінити параметри й виконати
-
-Для сумісності з прикладом із завдання приймається також {"approved": True/False, "reason": ...}.
-
-Чому interrupt() у окремому вузлі, а не в executor: після resume LangGraph перезапускає
-вузол з початку. Якби перед interrupt() був виклик LLM, на resume він повторився б
-і модель могла б запропонувати вже інший виклик. У human_approval до interrupt()
-немає жодних побічних дій, тому повторний запуск детермінований.
-"""
+"""Human-in-the-Loop: підтвердження ризикових дій через interrupt()."""
 
 import json
 import time
@@ -28,7 +10,6 @@ from langgraph.types import interrupt
 
 from tools import preview_firmware_upgrade, schedule_firmware_upgrade
 
-# ризикові інструменти та функції, що перевіряють їх параметри без виконання
 RISKY_TOOLS: dict[str, BaseTool] = {"schedule_firmware_upgrade": schedule_firmware_upgrade}
 RISKY_PREVIEWS = {"schedule_firmware_upgrade": preview_firmware_upgrade}
 
@@ -45,7 +26,6 @@ def prepare_risky_call(tool_name: str, args: dict) -> dict:
 
 
 def format_request(action: dict) -> str:
-    """Картка підтвердження, яку бачить людина."""
     d = action["details"]
     neighbors = ", ".join(d["impacted_neighbors"]) or "немає"
     return "\n".join([
@@ -99,7 +79,6 @@ def human_approval_node(state: dict) -> dict:
     step_idx = state["current_step"]
     step_description = state["plan"][step_idx]
 
-    # ── INTERRUPT: граф зупиняється тут, стан зберігається в checkpointer ──
     raw_decision = interrupt({
         "type": "approval_request",
         "tool": action["tool"],
@@ -111,7 +90,7 @@ def human_approval_node(state: dict) -> dict:
         "options": list(DECISIONS),
     })
 
-    # ── Сюди потрапляємо лише після Command(resume=...) ──
+    # після Command(resume=...) вузол виконується знову, і interrupt() повертає рішення людини
     started = time.monotonic()
     decision = normalize_decision(raw_decision)
     tool_name, args = action["tool"], action["args"]
@@ -168,7 +147,6 @@ def human_approval_node(state: dict) -> dict:
 
 
 def ask_human(request: dict) -> dict:
-    """Запитати рішення в консолі (інтерактивний режим)."""
     print("\n" + request["message"])
     while True:
         answer = input("Ваше рішення [approve/reject/edit]: ").strip().lower()

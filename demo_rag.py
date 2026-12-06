@@ -1,15 +1,4 @@
-"""Завдання 3. Agentic RAG: якість пошуку в ChromaDB і рішення агента «база знань чи інший tool».
-
-    python demo_rag.py              # обидві частини
-    python demo_rag.py retrieval    # лише якість пошуку (без LLM, ~1 хв)
-    python demo_rag.py agent        # лише рішення агента
-    python demo_rag.py agent RAG-3  # один запит
-
-Частина 1 рахує hit@1, hit@3 і MRR на 14 контрольних запитах для двох embedding-моделей
-NVIDIA і типової моделі ChromaDB all-MiniLM-L6-v2, а також релевантність сторонніх запитів,
-з якої обрано поріг RAG_MIN_RELEVANCE. Частина 2 дає агенту запити, де потрібна лише база
-знань, лише інвентаризація або обидва джерела, і фіксує, які tools він обрав сам.
-"""
+"""Завдання 3. Якість пошуку в ChromaDB і рішення агента «база знань чи інший tool». Результат пишеться в results/rag_*.json."""
 
 import json
 import sys
@@ -49,7 +38,7 @@ OFF_TOPIC = [
     "Як налаштувати BGP на MikroTik?",
 ]
 
-# кандидати на робочу embedding-модель (живі в API NVIDIA на грудень 2026)
+# кандидати на робочу embedding-модель
 EMBEDDING_CANDIDATES = ["nvidia/nemotron-3.5-embed-1b", "nvidia/nemotron-3.5-embed-8b"]
 
 AGENT_CASES = [

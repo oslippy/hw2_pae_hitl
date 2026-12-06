@@ -51,7 +51,7 @@ def test_state_is_restored_after_crash(db_path, scripted_llm):
     assert snapshot.values["current_step"] == 2
     assert snapshot.values["results"] == ["Крок 1 (Крок A [none]): результат A", "Крок 2 (Крок B [none]): результат B"]
 
-    app.invoke(None, cfg)  # продовжити з checkpoint
+    app.invoke(None, cfg)
     values = app.get_state(cfg).values
     assert values["completed"] and values["final_answer"] == "Усе виконано"
     assert values["current_step"] == 3

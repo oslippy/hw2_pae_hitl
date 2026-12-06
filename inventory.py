@@ -1,8 +1,6 @@
-"""Доступ до data/inventory.json (пристрої, IPAM і життєвий цикл обладнання)
-та журналу заявок на зміни data/change_requests.json.
+"""Доступ до data/inventory.json (пристрої, IPAM і життєвий цикл обладнання) і журналу заявок на зміни.
 
-Модуль перенесено з ДЗ1. Він не залежить від LangChain, тож доменну логіку
-можна тестувати окремо від tools.
+Модуль не залежить від LangChain, тож доменну логіку можна тестувати окремо від tools.
 """
 
 import difflib
@@ -250,7 +248,6 @@ def lifecycle_report(device: dict, as_of: date) -> dict:
     }
 
 
-# ── Журнал заявок на зміни (пише ризиковий tool schedule_firmware_upgrade) ──
 
 def load_change_requests() -> list[dict]:
     path = Path(config.CHANGE_REQUESTS_PATH)

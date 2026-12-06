@@ -1,4 +1,4 @@
-"""Логіка Plan-and-Execute графа на скриптованій LLM (без звернень до API)."""
+"""Логіка Plan-and-Execute графа на скриптованій LLM."""
 
 from langchain_core.messages import AIMessage, ToolMessage
 

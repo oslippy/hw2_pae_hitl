@@ -1,12 +1,4 @@
-"""Завдання 1. Plan-and-Execute на прикладах різної складності.
-
-    python demo_plan_execute.py            # усі приклади
-    python demo_plan_execute.py PE-3       # один приклад
-
-Для кожного прикладу зберігається траєкторія results/plan_execute_<id>.json
-(план, кроки з викликами tools, рішення replanner, відповідь), а зведена
-таблиця — у results/plan_execute_summary.json.
-"""
+"""Завдання 1. Plan-and-Execute на прикладах різної складності. Результат пишеться в results/plan_execute_*.json."""
 
 import json
 import sys

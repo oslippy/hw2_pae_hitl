@@ -1,17 +1,6 @@
-"""Завдання 2. SqliteSaver: відновлення після «падіння» процесу та незалежність thread_id.
+"""Завдання 2. Відновлення стану після «падіння» процесу та незалежність thread_id.
 
-    python demo_persistence.py                  # повна демонстрація (кілька окремих процесів)
-
-Окремі команди (кожна — новий процес Python, спільний лише файл agent_state.db):
-
-    python demo_persistence.py start   --thread persist-lviv --crash-after 2 "запит"
-    python demo_persistence.py inspect --thread persist-lviv
-    python demo_persistence.py resume  --thread persist-lviv
-    python demo_persistence.py threads
-
-start з --crash-after N завершує процес через os._exit() одразу після N-го кроку executor,
-без жодного очищення — так само, як kill -9 або падіння сервера. Якщо план коротший,
-процес «падає» після передостаннього кроку, щоб зупинка була саме посередині плану.
+Кожен етап запускається окремим процесом Python, спільний між ними лише agent_state.db.
 """
 
 import argparse
