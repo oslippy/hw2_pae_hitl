@@ -1,0 +1,28 @@
+[
+  {
+    "id": "CHG-2026-0001",
+    "type": "firmware_upgrade",
+    "hostname": "odesa-core-sw01",
+    "site": "ODESA-OF1",
+    "model": "C9200L-24P-4G",
+    "from_version": "17.9.4a",
+    "to_version": "17.12.4",
+    "window_start": "2026-12-05 22:00",
+    "reason": "Прошивка застаріла (17.9.4a), оновлення до рекомендованої версії 17.12.4 у вікні обслуговування ODESA-OF1",
+    "status": "scheduled",
+    "created_at": "2026-12-03T19:54:31"
+  },
+  {
+    "id": "CHG-2026-0002",
+    "type": "firmware_upgrade",
+    "hostname": "kyiv-core-sw01",
+    "site": "KYIV-DC1",
+    "model": "C9300-48P",
+    "from_version": "17.9.4a",
+    "to_version": "17.12.4",
+    "window_start": "2026-12-15 01:00",
+    "reason": "Прошивка застаріла (17.9.4a), оновлення до рекомендованої 17.12.4 у вікні обслуговування KYIV-DC1",
+    "status": "scheduled",
+    "created_at": "2026-12-03T19:58:51"
+  }
+]

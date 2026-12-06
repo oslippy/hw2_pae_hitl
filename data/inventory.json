@@ -1,0 +1,649 @@
+{
+  "_meta": {
+    "description": "Навчальна інвентаризація мережевого обладнання компанії «NetCorp». Усі дані (серійні номери, IP-адреси, дати гарантії та підтримки вендора) вигадані.",
+    "version": "1.0",
+    "automation_note": "maintenance_window і change_freeze — машиночитана копія регламентів kb-01 і kb-02 для системи автоматизації змін; агент дізнається правила з бази знань"
+  },
+  "sites": [
+    {
+      "code": "KYIV-DC1",
+      "name": "ЦОД Київ",
+      "city": "Київ",
+      "kind": "datacenter",
+      "maintenance_window": {
+        "weekdays": [
+          1,
+          3
+        ],
+        "start": "01:00",
+        "end": "05:00"
+      }
+    },
+    {
+      "code": "LVIV-DC1",
+      "name": "ЦОД Львів",
+      "city": "Львів",
+      "kind": "datacenter",
+      "maintenance_window": {
+        "weekdays": [
+          1,
+          3
+        ],
+        "start": "01:00",
+        "end": "05:00"
+      }
+    },
+    {
+      "code": "ODESA-OF1",
+      "name": "Офіс Одеса",
+      "city": "Одеса",
+      "kind": "office",
+      "maintenance_window": {
+        "weekdays": [
+          5
+        ],
+        "start": "22:00",
+        "end": "02:00"
+      }
+    }
+  ],
+  "models": {
+    "MX204": {
+      "vendor": "Juniper",
+      "device_type": "router",
+      "recommended_firmware": "22.4R3-S2",
+      "end_of_sale": null,
+      "end_of_support": null
+    },
+    "FortiGate-100F": {
+      "vendor": "Fortinet",
+      "device_type": "firewall",
+      "recommended_firmware": "7.4.5",
+      "end_of_sale": null,
+      "end_of_support": null
+    },
+    "C9300-48P": {
+      "vendor": "Cisco",
+      "device_type": "switch",
+      "recommended_firmware": "17.12.4",
+      "end_of_sale": null,
+      "end_of_support": null
+    },
+    "WS-C2960X-48FPD-L": {
+      "vendor": "Cisco",
+      "device_type": "switch",
+      "recommended_firmware": "15.2(7)E10",
+      "end_of_sale": "2022-10-31",
+      "end_of_support": "2027-10-31"
+    },
+    "CCR2004-1G-12S+2XS": {
+      "vendor": "MikroTik",
+      "device_type": "router",
+      "recommended_firmware": "7.16.2",
+      "end_of_sale": null,
+      "end_of_support": null
+    },
+    "EX4300-48P": {
+      "vendor": "Juniper",
+      "device_type": "switch",
+      "recommended_firmware": "21.4R3-S8",
+      "end_of_sale": "2024-03-31",
+      "end_of_support": "2029-03-31"
+    },
+    "2930F-48G-4SFP+": {
+      "vendor": "HPE Aruba",
+      "device_type": "switch",
+      "recommended_firmware": "WC.16.11.0021",
+      "end_of_sale": null,
+      "end_of_support": null
+    },
+    "ISR4331": {
+      "vendor": "Cisco",
+      "device_type": "router",
+      "recommended_firmware": "17.9.5",
+      "end_of_sale": "2023-11-07",
+      "end_of_support": "2028-11-30"
+    },
+    "FortiGate-60E": {
+      "vendor": "Fortinet",
+      "device_type": "firewall",
+      "recommended_firmware": "6.4.15",
+      "end_of_sale": "2021-05-31",
+      "end_of_support": "2025-09-30"
+    },
+    "C9200L-24P-4G": {
+      "vendor": "Cisco",
+      "device_type": "switch",
+      "recommended_firmware": "17.12.4",
+      "end_of_sale": null,
+      "end_of_support": null
+    },
+    "U6-Pro": {
+      "vendor": "Ubiquiti",
+      "device_type": "ap",
+      "recommended_firmware": "6.6.77",
+      "end_of_sale": null,
+      "end_of_support": null
+    }
+  },
+  "devices": [
+    {
+      "hostname": "kyiv-edge-rt01",
+      "device_type": "router",
+      "role": "edge",
+      "vendor": "Juniper",
+      "model": "MX204",
+      "serial": "JN12A0F3BKYV",
+      "site": "KYIV-DC1",
+      "rack": "R01",
+      "mgmt_ip": "10.10.0.11",
+      "status": "active",
+      "firmware": "22.4R3-S2",
+      "installed_on": "2023-04-12",
+      "warranty_until": "2028-04-30"
+    },
+    {
+      "hostname": "kyiv-edge-rt02",
+      "device_type": "router",
+      "role": "edge",
+      "vendor": "Juniper",
+      "model": "MX204",
+      "serial": "JN12A0F3CKYV",
+      "site": "KYIV-DC1",
+      "rack": "R01",
+      "mgmt_ip": "10.10.0.12",
+      "status": "maintenance",
+      "firmware": "21.4R3-S5",
+      "installed_on": "2023-04-12",
+      "warranty_until": "2028-04-30",
+      "notes": "Заміна блока живлення за RMA #4471"
+    },
+    {
+      "hostname": "kyiv-fw01",
+      "device_type": "firewall",
+      "role": "perimeter",
+      "vendor": "Fortinet",
+      "model": "FortiGate-100F",
+      "serial": "FG100FTK22001234",
+      "site": "KYIV-DC1",
+      "rack": "R01",
+      "mgmt_ip": "10.10.0.13",
+      "status": "active",
+      "firmware": "7.4.5",
+      "installed_on": "2023-05-02",
+      "warranty_until": "2027-05-31"
+    },
+    {
+      "hostname": "kyiv-core-sw01",
+      "device_type": "switch",
+      "role": "core",
+      "vendor": "Cisco",
+      "model": "C9300-48P",
+      "serial": "FOC2412X0AB",
+      "site": "KYIV-DC1",
+      "rack": "R02",
+      "mgmt_ip": "10.10.0.21",
+      "status": "active",
+      "firmware": "17.9.4a",
+      "installed_on": "2022-03-15",
+      "warranty_until": "2027-03-31"
+    },
+    {
+      "hostname": "kyiv-core-sw02",
+      "device_type": "switch",
+      "role": "core",
+      "vendor": "Cisco",
+      "model": "C9300-48P",
+      "serial": "FOC2412X0AC",
+      "site": "KYIV-DC1",
+      "rack": "R02",
+      "mgmt_ip": "10.10.0.22",
+      "status": "active",
+      "firmware": "17.12.4",
+      "installed_on": "2022-03-15",
+      "warranty_until": "2027-03-31"
+    },
+    {
+      "hostname": "kyiv-acc-sw01",
+      "device_type": "switch",
+      "role": "access",
+      "vendor": "Cisco",
+      "model": "WS-C2960X-48FPD-L",
+      "serial": "FOC1838W1QZ",
+      "site": "KYIV-DC1",
+      "rack": "R03",
+      "mgmt_ip": "10.10.0.31",
+      "status": "active",
+      "firmware": "15.2(7)E8",
+      "installed_on": "2018-09-10",
+      "warranty_until": "2023-09-30"
+    },
+    {
+      "hostname": "kyiv-acc-sw02",
+      "device_type": "switch",
+      "role": "access",
+      "vendor": "Cisco",
+      "model": "WS-C2960X-48FPD-L",
+      "serial": "FOC1838W1RA",
+      "site": "KYIV-DC1",
+      "rack": "R03",
+      "mgmt_ip": "10.10.0.32",
+      "status": "active",
+      "firmware": "15.2(7)E10",
+      "installed_on": "2018-09-10",
+      "warranty_until": "2023-09-30"
+    },
+    {
+      "hostname": "lviv-edge-rt01",
+      "device_type": "router",
+      "role": "edge",
+      "vendor": "MikroTik",
+      "model": "CCR2004-1G-12S+2XS",
+      "serial": "HE408K7Q2M1",
+      "site": "LVIV-DC1",
+      "rack": "A01",
+      "mgmt_ip": "10.20.0.11",
+      "status": "active",
+      "firmware": "7.14.3",
+      "installed_on": "2024-02-20",
+      "warranty_until": "2026-02-20"
+    },
+    {
+      "hostname": "lviv-fw01",
+      "device_type": "firewall",
+      "role": "perimeter",
+      "vendor": "Fortinet",
+      "model": "FortiGate-100F",
+      "serial": "FG100FTK23005678",
+      "site": "LVIV-DC1",
+      "rack": "A01",
+      "mgmt_ip": "10.20.0.13",
+      "status": "active",
+      "firmware": "7.4.5",
+      "installed_on": "2023-08-14",
+      "warranty_until": "2027-08-31"
+    },
+    {
+      "hostname": "lviv-core-sw01",
+      "device_type": "switch",
+      "role": "core",
+      "vendor": "Juniper",
+      "model": "EX4300-48P",
+      "serial": "PE3719AF0042",
+      "site": "LVIV-DC1",
+      "rack": "A02",
+      "mgmt_ip": "10.20.0.21",
+      "status": "active",
+      "firmware": "21.4R3-S5",
+      "installed_on": "2019-11-05",
+      "warranty_until": "2025-01-15"
+    },
+    {
+      "hostname": "lviv-acc-sw01",
+      "device_type": "switch",
+      "role": "access",
+      "vendor": "HPE Aruba",
+      "model": "2930F-48G-4SFP+",
+      "serial": "SG03KLM045",
+      "site": "LVIV-DC1",
+      "rack": "A03",
+      "mgmt_ip": "10.20.0.31",
+      "status": "active",
+      "firmware": "WC.16.11.0012",
+      "installed_on": "2021-02-10",
+      "warranty_until": "2026-02-28"
+    },
+    {
+      "hostname": "lviv-acc-sw02",
+      "device_type": "switch",
+      "role": "access",
+      "vendor": "HPE Aruba",
+      "model": "2930F-48G-4SFP+",
+      "serial": "SG31KLM118",
+      "site": "LVIV-DC1",
+      "rack": "A03",
+      "mgmt_ip": "10.20.0.32",
+      "status": "active",
+      "firmware": "WC.16.11.0021",
+      "installed_on": "2023-06-01",
+      "warranty_until": "2028-05-31"
+    },
+    {
+      "hostname": "lviv-acc-sw03",
+      "device_type": "switch",
+      "role": "access",
+      "vendor": "HPE Aruba",
+      "model": "2930F-48G-4SFP+",
+      "serial": "SG45KLM203",
+      "site": "LVIV-DC1",
+      "rack": "A03",
+      "mgmt_ip": "10.20.0.33",
+      "status": "planned",
+      "firmware": "WC.16.11.0021",
+      "installed_on": null,
+      "warranty_until": "2029-12-31",
+      "notes": "Очікує монтажу, планове введення — грудень 2026"
+    },
+    {
+      "hostname": "odesa-rt01",
+      "device_type": "router",
+      "role": "edge",
+      "vendor": "Cisco",
+      "model": "ISR4331",
+      "serial": "FDO2109A1BC",
+      "site": "ODESA-OF1",
+      "rack": "S01",
+      "mgmt_ip": "10.30.0.2",
+      "status": "active",
+      "firmware": "17.9.5",
+      "installed_on": "2020-07-01",
+      "warranty_until": "2025-07-31"
+    },
+    {
+      "hostname": "odesa-fw01",
+      "device_type": "firewall",
+      "role": "perimeter",
+      "vendor": "Fortinet",
+      "model": "FortiGate-60E",
+      "serial": "FGT60ETK18009876",
+      "site": "ODESA-OF1",
+      "rack": "S01",
+      "mgmt_ip": "10.30.0.3",
+      "status": "active",
+      "firmware": "6.4.15",
+      "installed_on": "2018-05-14",
+      "warranty_until": "2023-05-31"
+    },
+    {
+      "hostname": "odesa-core-sw01",
+      "device_type": "switch",
+      "role": "core",
+      "vendor": "Cisco",
+      "model": "C9200L-24P-4G",
+      "serial": "JAE2235K0LM",
+      "site": "ODESA-OF1",
+      "rack": "S01",
+      "mgmt_ip": "10.30.0.4",
+      "status": "active",
+      "firmware": "17.9.4a",
+      "installed_on": "2022-09-01",
+      "warranty_until": "2027-09-30"
+    },
+    {
+      "hostname": "odesa-acc-sw01",
+      "device_type": "switch",
+      "role": "access",
+      "vendor": "Cisco",
+      "model": "C9200L-24P-4G",
+      "serial": "JAE2235K0LN",
+      "site": "ODESA-OF1",
+      "rack": "S01",
+      "mgmt_ip": "10.30.0.5",
+      "status": "active",
+      "firmware": "17.12.4",
+      "installed_on": "2022-09-01",
+      "warranty_until": "2027-09-30"
+    },
+    {
+      "hostname": "odesa-ap01",
+      "device_type": "ap",
+      "role": "wireless",
+      "vendor": "Ubiquiti",
+      "model": "U6-Pro",
+      "serial": "U6P74ACB9A1C2D3",
+      "site": "ODESA-OF1",
+      "rack": null,
+      "mgmt_ip": "10.30.0.11",
+      "status": "active",
+      "firmware": "6.6.77",
+      "installed_on": "2024-03-01",
+      "warranty_until": "2027-03-01"
+    },
+    {
+      "hostname": "odesa-ap02",
+      "device_type": "ap",
+      "role": "wireless",
+      "vendor": "Ubiquiti",
+      "model": "U6-Pro",
+      "serial": "U6P74ACB9A1C2D4",
+      "site": "ODESA-OF1",
+      "rack": null,
+      "mgmt_ip": "10.30.0.12",
+      "status": "active",
+      "firmware": "6.5.62",
+      "installed_on": "2024-03-01",
+      "warranty_until": "2027-03-01"
+    },
+    {
+      "hostname": "odesa-ap03",
+      "device_type": "ap",
+      "role": "wireless",
+      "vendor": "Ubiquiti",
+      "model": "U6-Pro",
+      "serial": "U6P74ACB9A1C2D5",
+      "site": "ODESA-OF1",
+      "rack": null,
+      "mgmt_ip": "10.30.0.13",
+      "status": "maintenance",
+      "firmware": "6.6.77",
+      "installed_on": "2024-03-01",
+      "warranty_until": "2027-03-01",
+      "notes": "Періодично втрачає зв'язок, діагностика кабельної лінії"
+    }
+  ],
+  "links": [
+    {
+      "a_host": "kyiv-edge-rt01",
+      "a_port": "xe-0/1/0",
+      "b_host": "kyiv-fw01",
+      "b_port": "port1"
+    },
+    {
+      "a_host": "kyiv-edge-rt02",
+      "a_port": "xe-0/1/0",
+      "b_host": "kyiv-fw01",
+      "b_port": "port2"
+    },
+    {
+      "a_host": "kyiv-fw01",
+      "a_port": "port9",
+      "b_host": "kyiv-core-sw01",
+      "b_port": "Te1/1/1"
+    },
+    {
+      "a_host": "kyiv-fw01",
+      "a_port": "port10",
+      "b_host": "kyiv-core-sw02",
+      "b_port": "Te1/1/1"
+    },
+    {
+      "a_host": "kyiv-core-sw01",
+      "a_port": "Te1/1/2",
+      "b_host": "kyiv-core-sw02",
+      "b_port": "Te1/1/2"
+    },
+    {
+      "a_host": "kyiv-core-sw01",
+      "a_port": "Gi1/0/47",
+      "b_host": "kyiv-acc-sw01",
+      "b_port": "Gi1/0/49"
+    },
+    {
+      "a_host": "kyiv-core-sw02",
+      "a_port": "Gi1/0/47",
+      "b_host": "kyiv-acc-sw02",
+      "b_port": "Gi1/0/49"
+    },
+    {
+      "a_host": "lviv-edge-rt01",
+      "a_port": "sfp-sfpplus1",
+      "b_host": "lviv-fw01",
+      "b_port": "port1"
+    },
+    {
+      "a_host": "lviv-fw01",
+      "a_port": "port9",
+      "b_host": "lviv-core-sw01",
+      "b_port": "xe-0/2/0"
+    },
+    {
+      "a_host": "lviv-core-sw01",
+      "a_port": "ge-0/0/46",
+      "b_host": "lviv-acc-sw01",
+      "b_port": "49"
+    },
+    {
+      "a_host": "lviv-core-sw01",
+      "a_port": "ge-0/0/47",
+      "b_host": "lviv-acc-sw02",
+      "b_port": "49"
+    },
+    {
+      "a_host": "odesa-rt01",
+      "a_port": "Gi0/0/1",
+      "b_host": "odesa-fw01",
+      "b_port": "wan1"
+    },
+    {
+      "a_host": "odesa-fw01",
+      "a_port": "internal1",
+      "b_host": "odesa-core-sw01",
+      "b_port": "Gi1/0/24"
+    },
+    {
+      "a_host": "odesa-core-sw01",
+      "a_port": "Gi1/0/23",
+      "b_host": "odesa-acc-sw01",
+      "b_port": "Gi1/0/24"
+    },
+    {
+      "a_host": "odesa-acc-sw01",
+      "a_port": "Gi1/0/1",
+      "b_host": "odesa-ap01",
+      "b_port": "eth0"
+    },
+    {
+      "a_host": "odesa-acc-sw01",
+      "a_port": "Gi1/0/2",
+      "b_host": "odesa-ap02",
+      "b_port": "eth0"
+    },
+    {
+      "a_host": "odesa-acc-sw01",
+      "a_port": "Gi1/0/3",
+      "b_host": "odesa-ap03",
+      "b_port": "eth0"
+    }
+  ],
+  "subnets": [
+    {
+      "cidr": "10.10.0.0/24",
+      "site": "KYIV-DC1",
+      "purpose": "management",
+      "vlan": 100,
+      "description": "Мережа керування обладнанням ЦОД Київ",
+      "gateway": "10.10.0.1",
+      "gateway_owner": "шлюз (SVI на kyiv-core-sw01/sw02, HSRP)",
+      "reservations": [
+        {
+          "ip": "10.10.0.5",
+          "owner": "srv-jump-01 (jump-host)"
+        }
+      ],
+      "reserved_ranges": []
+    },
+    {
+      "cidr": "10.10.10.0/24",
+      "site": "KYIV-DC1",
+      "purpose": "servers",
+      "vlan": 110,
+      "description": "Серверний сегмент ЦОД Київ",
+      "gateway": "10.10.10.1",
+      "gateway_owner": "шлюз (SVI на kyiv-core-sw01/sw02, HSRP)",
+      "reservations": [
+        {
+          "ip": "10.10.10.10",
+          "owner": "srv-netbox-01"
+        },
+        {
+          "ip": "10.10.10.11",
+          "owner": "srv-syslog-01"
+        },
+        {
+          "ip": "10.10.10.12",
+          "owner": "srv-radius-01"
+        }
+      ],
+      "reserved_ranges": [
+        {
+          "start": "10.10.10.100",
+          "end": "10.10.10.199",
+          "purpose": "Пул адрес для віртуальних машин"
+        }
+      ]
+    },
+    {
+      "cidr": "10.20.0.0/24",
+      "site": "LVIV-DC1",
+      "purpose": "management",
+      "vlan": 100,
+      "description": "Мережа керування обладнанням ЦОД Львів",
+      "gateway": "10.20.0.1",
+      "gateway_owner": "шлюз (IRB на lviv-core-sw01)",
+      "reservations": [],
+      "reserved_ranges": []
+    },
+    {
+      "cidr": "10.30.0.0/27",
+      "site": "ODESA-OF1",
+      "purpose": "management",
+      "vlan": 100,
+      "description": "Мережа керування обладнанням офісу Одеса",
+      "gateway": "10.30.0.1",
+      "gateway_owner": "шлюз (SVI на odesa-core-sw01)",
+      "reservations": [
+        {
+          "ip": "10.30.0.6",
+          "owner": "ups-odesa-01 (ДБЖ)"
+        },
+        {
+          "ip": "10.30.0.7",
+          "owner": "pdu-odesa-01 (PDU)"
+        }
+      ],
+      "reserved_ranges": [
+        {
+          "start": "10.30.0.20",
+          "end": "10.30.0.29",
+          "purpose": "DHCP-пул для обладнання на етапі налаштування"
+        }
+      ]
+    },
+    {
+      "cidr": "10.30.10.0/24",
+      "site": "ODESA-OF1",
+      "purpose": "users",
+      "vlan": 200,
+      "description": "Користувацький сегмент офісу Одеса",
+      "gateway": "10.30.10.1",
+      "gateway_owner": "шлюз (SVI на odesa-core-sw01)",
+      "reservations": [
+        {
+          "ip": "10.30.10.10",
+          "owner": "prn-odesa-01 (принтер)"
+        }
+      ],
+      "reserved_ranges": [
+        {
+          "start": "10.30.10.50",
+          "end": "10.30.10.250",
+          "purpose": "DHCP-пул користувачів"
+        }
+      ]
+    }
+  ],
+  "change_freeze": {
+    "from": "12-22",
+    "to": "01-09"
+  }
+}

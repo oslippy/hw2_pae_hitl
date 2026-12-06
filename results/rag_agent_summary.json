@@ -1,0 +1,124 @@
+[
+  {
+    "id": "RAG-1",
+    "kind": "лише база знань",
+    "planned_tools": [
+      "search_knowledge"
+    ],
+    "tools_used": [
+      "search_knowledge"
+    ],
+    "used_rag": true,
+    "rag_decision_correct": true,
+    "rag_queries": [
+      {
+        "query": "погодження оновлення прошивки core-комутатор термін подання заявки",
+        "found": [
+          "kb-04 (0.327)",
+          "kb-05 (0.323)",
+          "kb-03 (0.248)",
+          "kb-02 (0.223)",
+          "kb-01 (0.201)"
+        ]
+      }
+    ],
+    "missing_facts": [],
+    "duration_s": 13.6
+  },
+  {
+    "id": "RAG-2",
+    "kind": "лише інвентаризація",
+    "planned_tools": [
+      "search_devices",
+      "get_subnet_usage"
+    ],
+    "tools_used": [
+      "search_devices",
+      "get_subnet_usage"
+    ],
+    "used_rag": false,
+    "rag_decision_correct": true,
+    "rag_queries": [],
+    "missing_facts": [],
+    "duration_s": 40.3
+  },
+  {
+    "id": "RAG-3",
+    "kind": "інвентаризація + база знань",
+    "planned_tools": [
+      "search_knowledge",
+      "get_subnet_usage"
+    ],
+    "tools_used": [
+      "search_knowledge",
+      "get_subnet_usage"
+    ],
+    "used_rag": true,
+    "rag_decision_correct": true,
+    "rag_queries": [
+      {
+        "query": "стандарт призначення IP-адрес мережі керування офіс Одеса підмережа діапазон зарезервовані адреси точки доступу",
+        "found": [
+          "kb-07 (0.682)",
+          "kb-11 (0.499)",
+          "kb-08 (0.391)",
+          "kb-04 (0.34)",
+          "kb-01 (0.315)"
+        ]
+      }
+    ],
+    "missing_facts": [],
+    "duration_s": 57.6
+  },
+  {
+    "id": "RAG-4",
+    "kind": "інвентаризація + база знань",
+    "planned_tools": [
+      "search_devices",
+      "check_lifecycle",
+      "search_knowledge"
+    ],
+    "tools_used": [
+      "search_devices",
+      "check_lifecycle",
+      "search_knowledge",
+      "search_knowledge",
+      "search_knowledge"
+    ],
+    "used_rag": true,
+    "rag_decision_correct": true,
+    "rag_queries": [
+      {
+        "query": "політика заміни обладнання рекомендовані моделі-заміни пристрої зняті з підтримки вендора",
+        "found": [
+          "kb-06 (0.522)",
+          "kb-03 (0.242)",
+          "kb-12 (0.222)",
+          "kb-04 (0.188)",
+          "kb-05 (0.181)"
+        ]
+      },
+      {
+        "query": "заміна FortiGate-60E рекомендована модель",
+        "found": [
+          "kb-06 (0.512)",
+          "kb-03 (0.241)",
+          "kb-05 (0.165)",
+          "kb-11 (0.159)"
+        ]
+      },
+      {
+        "query": "політика заміни обладнання рекомендовані моделі-заміни пристрої зняті з підтримки вендора end_of_support",
+        "found": [
+          "kb-06 (0.661)",
+          "kb-03 (0.266)",
+          "kb-12 (0.225)",
+          "kb-05 (0.196)",
+          "kb-04 (0.191)"
+        ]
+      }
+    ],
+    "missing_facts": [],
+    "duration_s": 87.6
+  }
+]
